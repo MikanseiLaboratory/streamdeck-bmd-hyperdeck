@@ -213,7 +213,7 @@ async function appIcon() {
     .toBuffer();
 
   const [big, small = ""] = config.wordmark ?? config.product.split(" ");
-  const bigSize = big.length > 6 ? 62 : 78;
+  const bigSize = Math.min(78, Math.floor(240 / (big.length * 0.60)));
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="288" height="288" viewBox="0 0 288 288">
     <defs>
       <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${accent}"/><stop offset="1" stop-color="${accent}" stop-opacity="0.70"/></linearGradient>
@@ -255,3 +255,4 @@ main().catch((error) => {
   console.error(error);
   process.exit(1);
 });
+
