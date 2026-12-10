@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.4.0.0
+
+- Marketplace compliance: the action list is now 30 entries (the guideline ceiling); hidden entries stay registered and keep their UUIDs.
+- The property inspector title uses the current product name.
+
+
 ## 0.3.0.0
 
 - Action list: the inspector exposes 30 actions, the guideline's ceiling. The remaining actions stay registered, keep their UUIDs and keep working in existing profiles; they are hidden from the list because a general action covers them.

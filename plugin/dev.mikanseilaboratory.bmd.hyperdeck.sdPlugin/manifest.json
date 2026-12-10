@@ -4,7 +4,7 @@
   "Name": "HyperDeck Remote",
   "Author": "MikanseiLaboratory",
   "Description": "HyperDeck Remote puts any Blackmagic HyperDeck on your Stream Deck. Start and stop recording, play back clips, step through the clip list and read remaining time, all from one deck, or from several decks on your network.\n\nKeys show live state: they light up while recording or playing, and follow the deck the moment it changes. On Stream Deck +, dials shuttle, jog and scrub position.\n\n- Any number of HyperDecks, named in the property inspector\n- Play, record, stop, preview and transport control\n- Slots, clips, clip lists, go to and clip step\n- Timecode, slate, record naming and prefix\n- Status, dropped frames, remaining time and reference lock\n- Shuttle, jog, play speed and position on Stream Deck + dials\n- Raw command for anything the actions do not cover\n\nRequirements: the HyperDeck Ethernet protocol on TCP 9993, Stream Deck 7.1 or later, Windows 10 or 11 (64-bit) or macOS 13 Ventura or later. The plugin only talks to your decks on your own network and collects no data.\n\nListing artwork was created with AI assistance and edited by hand.",
-  "Version": "0.3.0.0",
+  "Version": "0.4.0.0",
   "Icon": "images/plugin",
   "Category": "HyperDeck Remote",
   "CategoryIcon": "images/category",
