@@ -1,0 +1,14 @@
+{
+  "name": "@mikanseilaboratory/marketplace-assets",
+  "private": true,
+  "type": "module",
+  "description": "Generates the Stream Deck icon set and Marketplace listing images.",
+  "scripts": {
+    "icons": "node build-icons.mjs",
+    "listing": "node build-listing.mjs",
+    "check": "node check-marketplace.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.2"
+  }
+}

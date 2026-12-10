@@ -1,19 +1,22 @@
 {
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "UUID": "dev.mikanseilaboratory.bmd.hyperdeck",
-  "Name": "HyperDeck [MikanseiLaboratory]",
-  "Author": "未完成成果物研究所",
-  "Description": "Control any number of named HyperDeck decks from Stream Deck.",
-  "Version": "0.2.0.0",
-  "Icon": "images/icon",
-  "Category": "HyperDeck [MikanseiLaboratory]",
-  "CategoryIcon": "images/icon",
+  "Name": "HyperDeck Remote",
+  "Author": "MikanseiLaboratory",
+  "Description": "HyperDeck Remote puts any Blackmagic HyperDeck on your Stream Deck. Start and stop recording, play back clips, step through the clip list and read remaining time, all from one deck, or from several decks on your network.\n\nKeys show live state: they light up while recording or playing, and follow the deck the moment it changes. On Stream Deck +, dials shuttle, jog and scrub position.\n\n- Any number of HyperDecks, named in the property inspector\n- Play, record, stop, preview and transport control\n- Slots, clips, clip lists, go to and clip step\n- Timecode, slate, record naming and prefix\n- Status, dropped frames, remaining time and reference lock\n- Shuttle, jog, play speed and position on Stream Deck + dials\n- Raw command for anything the actions do not cover\n\nRequirements: the HyperDeck Ethernet protocol on TCP 9993, Stream Deck 7.1 or later, Windows 10 or 11 (64-bit) or macOS 13 Ventura or later. The plugin only talks to your decks on your own network and collects no data.\n\nListing artwork was created with AI assistance and edited by hand.",
+  "Version": "0.3.0.0",
+  "Icon": "images/plugin",
+  "Category": "HyperDeck Remote",
+  "CategoryIcon": "images/category",
   "CodePath": "bin/plugin",
   "CodePathWin": "bin/plugin.exe",
   "CodePathMac": "bin/plugin",
   "PropertyInspectorPath": "propertyinspector/index.html",
-  "SDKVersion": 2,
+  "SupportURL": "https://github.com/MikanseiLaboratory/streamdeck-bmd-hyperdeck/issues",
+  "URL": "https://github.com/MikanseiLaboratory/streamdeck-bmd-hyperdeck",
+  "SDKVersion": 3,
   "Software": {
-    "MinimumVersion": "6.4"
+    "MinimumVersion": "7.1"
   },
   "OS": [
     {
@@ -22,877 +25,687 @@
     },
     {
       "Platform": "mac",
-      "MinimumVersion": "10.15"
+      "MinimumVersion": "13"
     }
   ],
   "Actions": [
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.play",
       "Name": "Play",
-      "Icon": "images/icon",
+      "Icon": "images/actions/play",
       "Tooltip": "Play or stop. Lights while playing.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/play"
+        },
+        {
+          "Image": "images/keys/play"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.record",
       "Name": "Record",
-      "Icon": "images/icon",
+      "Icon": "images/actions/record",
       "Tooltip": "Record or stop. Hold to spill.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/record"
+        },
+        {
+          "Image": "images/keys/record"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.stop",
       "Name": "Stop",
-      "Icon": "images/icon",
+      "Icon": "images/actions/stop",
       "Tooltip": "Stop. Lights while stopped.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/stop"
+        },
+        {
+          "Image": "images/keys/stop"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.preview",
       "Name": "Preview",
-      "Icon": "images/icon",
+      "Icon": "images/actions/preview",
       "Tooltip": "Toggle preview.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/preview"
+        },
+        {
+          "Image": "images/keys/preview"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.slot",
       "Name": "Slot",
-      "Icon": "images/icon",
+      "Icon": "images/actions/slot",
       "Tooltip": "Select a slot.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/slot"
+        },
+        {
+          "Image": "images/keys/slot"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.clip",
       "Name": "Clip",
-      "Icon": "images/icon",
+      "Icon": "images/actions/clip",
       "Tooltip": "Go to a timeline clip by number. Shows the current clip name. Hold to play it.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/clip"
+        },
+        {
+          "Image": "images/keys/clip"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.playrange",
       "Name": "Play Range",
-      "Icon": "images/icon",
+      "Icon": "images/actions/play-range",
       "Tooltip": "Set a play range. Hold to clear it.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/play-range"
+        },
+        {
+          "Image": "images/keys/play-range"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.remote",
       "Name": "Remote",
-      "Icon": "images/icon",
+      "Icon": "images/actions/remote",
       "Tooltip": "Toggle remote control.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/remote"
+        },
+        {
+          "Image": "images/keys/remote"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.playonstartup",
       "Name": "Play On Startup",
-      "Icon": "images/icon",
+      "Icon": "images/actions/play-on-startup",
       "Tooltip": "Toggle play on startup.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/play-on-startup"
+        },
+        {
+          "Image": "images/keys/play-on-startup"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.stopmode",
       "Name": "Stop Mode",
-      "Icon": "images/icon",
+      "Icon": "images/actions/stop-mode",
       "Tooltip": "Set the stop mode.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/stop-mode"
+        },
+        {
+          "Image": "images/keys/stop-mode"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.recordtrigger",
       "Name": "Record Trigger",
-      "Icon": "images/icon",
+      "Icon": "images/actions/record-trigger",
       "Tooltip": "Set the record trigger.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/record-trigger"
+        },
+        {
+          "Image": "images/keys/record-trigger"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.videoinput",
       "Name": "Video Input",
-      "Icon": "images/icon",
+      "Icon": "images/actions/video-input",
       "Tooltip": "Set the video input.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/video-input"
+        },
+        {
+          "Image": "images/keys/video-input"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.audioinput",
       "Name": "Audio Input",
-      "Icon": "images/icon",
+      "Icon": "images/actions/audio-input",
       "Tooltip": "Set the audio input.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/audio-input"
+        },
+        {
+          "Image": "images/keys/audio-input"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.fileformat",
       "Name": "File Format",
-      "Icon": "images/icon",
+      "Icon": "images/actions/file-format",
       "Tooltip": "Set the file format.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/file-format"
+        },
+        {
+          "Image": "images/keys/file-format"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.audiocodec",
       "Name": "Audio Codec",
-      "Icon": "images/icon",
+      "Icon": "images/actions/audio-codec",
       "Tooltip": "Set the audio codec.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/audio-codec"
+        },
+        {
+          "Image": "images/keys/audio-codec"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.timecodeinput",
       "Name": "Timecode Input",
-      "Icon": "images/icon",
+      "Icon": "images/actions/timecode-input",
       "Tooltip": "Set the timecode input.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/timecode-input"
+        },
+        {
+          "Image": "images/keys/timecode-input"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.timecodeoutput",
       "Name": "Timecode Output",
-      "Icon": "images/icon",
+      "Icon": "images/actions/timecode-output",
       "Tooltip": "Set the timecode output.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/timecode-output"
+        },
+        {
+          "Image": "images/keys/timecode-output"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.dynamicrange",
       "Name": "Dynamic Range",
-      "Icon": "images/icon",
+      "Icon": "images/actions/dynamic-range",
       "Tooltip": "Set a dynamic range override.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/dynamic-range"
+        },
+        {
+          "Image": "images/keys/dynamic-range"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.recordcache",
       "Name": "Record Cache",
-      "Icon": "images/icon",
+      "Icon": "images/actions/record-cache",
       "Tooltip": "Toggle the record cache.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/record-cache"
+        },
+        {
+          "Image": "images/keys/record-cache"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.appendtimestamp",
       "Name": "Append Timestamp",
-      "Icon": "images/icon",
+      "Icon": "images/actions/append-timestamp",
       "Tooltip": "Toggle appending a timestamp.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/append-timestamp"
+        },
+        {
+          "Image": "images/keys/append-timestamp"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.usbspill",
       "Name": "USB Spill",
-      "Icon": "images/icon",
+      "Icon": "images/actions/usb-spill",
       "Tooltip": "Toggle USB spill.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/usb-spill"
+        },
+        {
+          "Image": "images/keys/usb-spill"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.referencesource",
       "Name": "Reference Source",
-      "Icon": "images/icon",
+      "Icon": "images/actions/reference-source",
       "Tooltip": "Set the reference source.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/reference-source"
+        },
+        {
+          "Image": "images/keys/reference-source"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.genlock",
       "Name": "Genlock",
-      "Icon": "images/icon",
+      "Icon": "images/actions/genlock",
       "Tooltip": "Toggle genlock resync.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/genlock"
+        },
+        {
+          "Image": "images/keys/genlock"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.externaldrive",
       "Name": "External Drive",
-      "Icon": "images/icon",
+      "Icon": "images/actions/external-drive",
       "Tooltip": "Select an external drive.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/external-drive"
+        },
+        {
+          "Image": "images/keys/external-drive"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.nas",
       "Name": "NAS",
-      "Icon": "images/icon",
+      "Icon": "images/actions/nas",
       "Tooltip": "Add, remove, select, or deselect a NAS.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/nas"
+        },
+        {
+          "Image": "images/keys/nas"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.droppedframes",
       "Name": "Dropped Frames",
-      "Icon": "images/icon",
+      "Icon": "images/actions/dropped-frames",
       "Tooltip": "Lights when frames have been dropped.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/dropped-frames"
+        },
+        {
+          "Image": "images/keys/dropped-frames"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.remaining",
       "Name": "Remaining",
-      "Icon": "images/icon",
+      "Icon": "images/actions/remaining",
       "Tooltip": "Lights when remaining record time is low.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/remaining"
+        },
+        {
+          "Image": "images/keys/remaining"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.referencelock",
       "Name": "Reference Lock",
-      "Icon": "images/icon",
+      "Icon": "images/actions/reference-lock",
       "Tooltip": "Lights when reference is locked.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        },
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/reference-lock"
+        },
+        {
+          "Image": "images/keys/reference-lock"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.clipstep",
       "Name": "Clip Step",
-      "Icon": "images/icon",
+      "Icon": "images/actions/clip-step",
       "Tooltip": "Step to the next or previous clip.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/clip-step"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.goto",
       "Name": "Go To",
-      "Icon": "images/icon",
+      "Icon": "images/actions/go-to",
       "Tooltip": "Go to a timeline, clip, or timecode.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/go-to"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.identify",
       "Name": "Identify",
-      "Icon": "images/icon",
+      "Icon": "images/actions/identify",
       "Tooltip": "Identify the deck.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/identify"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.recordnamed",
       "Name": "Record Named",
-      "Icon": "images/icon",
+      "Icon": "images/actions/record-named",
       "Tooltip": "Start a recording with a name.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/record-named"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.clipsadd",
       "Name": "Clips Add",
-      "Icon": "images/icon",
+      "Icon": "images/actions/clips-add",
       "Tooltip": "Add a clip to the timeline.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/clips-add"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.clipsremove",
       "Name": "Clips Remove",
-      "Icon": "images/icon",
+      "Icon": "images/actions/clips-remove",
       "Tooltip": "Remove a clip from the timeline.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/clips-remove"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.clipsrebuild",
       "Name": "Clips Rebuild",
-      "Icon": "images/icon",
+      "Icon": "images/actions/clips-rebuild",
       "Tooltip": "Rebuild the timeline.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/clips-rebuild"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.clipsclear",
       "Name": "Clips Clear",
-      "Icon": "images/icon",
+      "Icon": "images/actions/clips-clear",
       "Tooltip": "Clear the timeline after confirmation.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/clips-clear"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.slotunblock",
       "Name": "Slot Unblock",
-      "Icon": "images/icon",
+      "Icon": "images/actions/slot-unblock",
       "Tooltip": "Unblock a slot.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/slot-unblock"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.timecodepreset",
       "Name": "Timecode Preset",
-      "Icon": "images/icon",
+      "Icon": "images/actions/timecode-preset",
       "Tooltip": "Set the timecode preset.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/timecode-preset"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.recordprefix",
       "Name": "Record Prefix",
-      "Icon": "images/icon",
+      "Icon": "images/actions/record-prefix",
       "Tooltip": "Set the record prefix.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/record-prefix"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.slate",
       "Name": "Slate",
-      "Icon": "images/icon",
+      "Icon": "images/actions/slate",
       "Tooltip": "Send slate metadata.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/slate"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.raw",
       "Name": "Raw",
-      "Icon": "images/icon",
+      "Icon": "images/actions/raw",
       "Tooltip": "Send one Ethernet command.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/raw"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.status",
       "Name": "Status",
-      "Icon": "images/icon",
+      "Icon": "images/actions/status",
       "Tooltip": "Show one transport or device field.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/status"
+        }
       ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.shuttle",
       "Name": "Shuttle",
-      "Icon": "images/icon",
+      "Icon": "images/actions/shuttle",
       "Tooltip": "Shuttle speed. Press to stop.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Encoder"
       ],
@@ -902,21 +715,18 @@
           "Rotate": "Shuttle",
           "Push": "Press"
         }
-      }
+      },
+      "States": [
+        {
+          "Image": "images/keys/shuttle"
+        }
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.jog",
       "Name": "Jog",
-      "Icon": "images/icon",
+      "Icon": "images/actions/jog",
       "Tooltip": "Jog by frames. Shows clip time: now, remaining, and total. Choose timeline time in the inspector. Press to stop.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Encoder"
       ],
@@ -926,21 +736,18 @@
           "Rotate": "Jog",
           "Push": "Press"
         }
-      }
+      },
+      "States": [
+        {
+          "Image": "images/keys/jog"
+        }
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.playspeed",
       "Name": "Play Speed",
-      "Icon": "images/icon",
+      "Icon": "images/actions/play-speed",
       "Tooltip": "Change play speed. Press to play or stop.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Encoder"
       ],
@@ -950,21 +757,18 @@
           "Rotate": "Play Speed",
           "Push": "Press"
         }
-      }
+      },
+      "States": [
+        {
+          "Image": "images/keys/play-speed"
+        }
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.position",
       "Name": "Position",
-      "Icon": "images/icon",
+      "Icon": "images/actions/position",
       "Tooltip": "Move the timeline. Press to stop.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Encoder"
       ],
@@ -974,21 +778,18 @@
           "Rotate": "Position",
           "Push": "Press"
         }
-      }
+      },
+      "States": [
+        {
+          "Image": "images/keys/position"
+        }
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.audiochannels",
       "Name": "Audio Channels",
-      "Icon": "images/icon",
+      "Icon": "images/actions/audio-channels",
       "Tooltip": "Change audio input channels.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Encoder"
       ],
@@ -998,21 +799,18 @@
           "Rotate": "Audio Channels",
           "Push": "Press"
         }
-      }
+      },
+      "States": [
+        {
+          "Image": "images/keys/audio-channels"
+        }
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.cliplist",
       "Name": "Clip List",
-      "Icon": "images/icon",
+      "Icon": "images/actions/clip-list",
       "Tooltip": "Shows the file name and clip time: now, remaining, and total. Choose timeline time in the inspector. Rotate to another clip. Press to play.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Encoder"
       ],
@@ -1022,21 +820,18 @@
           "Rotate": "Clip List",
           "Push": "Press"
         }
-      }
+      },
+      "States": [
+        {
+          "Image": "images/keys/clip-list"
+        }
+      ]
     },
     {
       "UUID": "dev.mikanseilaboratory.bmd.hyperdeck.rawdial",
       "Name": "Raw Dial",
-      "Icon": "images/icon",
+      "Icon": "images/actions/raw-dial",
       "Tooltip": "Send a raw command for each dial gesture.",
-      "PropertyInspectorPath": "propertyinspector/index.html",
-      "States": [
-        {
-          "Image": "images/icon",
-          "FontSize": 11,
-          "TitleAlignment": "bottom"
-        }
-      ],
       "Controllers": [
         "Encoder"
       ],
@@ -1046,7 +841,12 @@
           "Rotate": "Raw Dial",
           "Push": "Press"
         }
-      }
+      },
+      "States": [
+        {
+          "Image": "images/keys/raw-dial"
+        }
+      ]
     }
   ]
 }

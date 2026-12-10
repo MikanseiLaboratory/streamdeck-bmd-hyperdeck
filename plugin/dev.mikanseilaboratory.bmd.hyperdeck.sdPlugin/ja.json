@@ -1,7 +1,7 @@
 {
-  "Name": "HyperDeck [MikanseiLaboratory]",
-  "Description": "Stream Deckから複数のHyperDeckを一括・個別コントロールします。",
-  "Category": "HyperDeck [MikanseiLaboratory]",
+  "Name": "HyperDeck Remote",
+  "Description": "任意の台数の HyperDeck を Stream Deck から操作します。",
+  "Category": "HyperDeck Remote",
   "dev.mikanseilaboratory.bmd.hyperdeck.play": {
     "Name": "再生",
     "Tooltip": "再生／停止（再生中は点灯）"
