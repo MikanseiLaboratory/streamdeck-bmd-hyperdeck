@@ -1,0 +1,9 @@
+# Release notes
+
+## 0.3.0.0
+
+- First Marketplace release: named **HyperDeck Remote**, DRM protection enabled (`SDKVersion: 3`),
+  requires Stream Deck 7.1 or later and macOS 13 on Mac.
+- New icon set: 256/512 plugin icon, 28/56 monochrome category icon, and a 20/40 monochrome icon
+  for every action instead of one shared image, plus 144 px SVG key faces.
+- Behaviour, settings and action IDs are unchanged.

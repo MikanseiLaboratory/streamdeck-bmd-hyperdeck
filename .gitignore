@@ -7,3 +7,6 @@ plugin/**/propertyinspector
 plugin/**/bin
 bindings/
 .DS_Store
+
+tools/marketplace/node_modules
+/marketplace/build

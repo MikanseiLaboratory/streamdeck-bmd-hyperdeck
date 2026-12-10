@@ -1,0 +1,124 @@
+{
+  "uuid": "dev.mikanseilaboratory.bmd.hyperdeck",
+  "plugin": "plugin/dev.mikanseilaboratory.bmd.hyperdeck.sdPlugin",
+  "product": "HyperDeck Remote",
+  "wordmark": ["HyperDeck", "Remote"],
+  "accent": "#f0a33a",
+  "mark": "transport",
+  "render": "crates/hyperdeck-plugin/src/render.rs",
+  "actions": "crates/hyperdeck-plugin/src/actions.rs",
+  "backdrops": {
+    "hero": "hero-rack.png",
+    "feature": "hero-rack.png",
+    "glow": "icon-backdrop.png"
+  },
+  "chips": ["Windows", "macOS", "Stream Deck XL", "Stream Deck +"],
+  "thumbnail": {
+    "eyebrow": "STREAM DECK PLUGIN",
+    "subtitle": "Control any HyperDeck recorder from one deck.",
+    "bullets": [
+      "Transport, clips and slots on one deck",
+      "Keys show recording and remaining time live",
+      "Dials for shuttle, jog, speed and position"
+    ]
+  },
+  "deck": [
+    { "kind": "Play", "label": "PLAY", "bar": "preview" },
+    { "kind": "Record", "label": "REC", "bar": "program" },
+    { "kind": "Stop", "label": "STOP", "bar": null },
+    { "kind": "Preview", "label": "PREV", "bar": "amber" },
+    { "kind": "Slot", "label": "SLOT", "bar": null },
+    { "kind": "Clip", "label": "CLIP", "bar": null },
+    { "kind": "PlayRange", "label": "RANGE", "bar": null },
+    { "kind": "Remote", "label": "REMOTE", "bar": null },
+
+    { "kind": "ClipStep", "label": "STEP", "bar": null },
+    { "kind": "GoTo", "label": "GO TO", "bar": null },
+    { "kind": "Identify", "label": "ID", "bar": null },
+    { "kind": "RecordNamed", "label": "NAMED", "bar": null },
+    { "kind": "ClipsAdd", "label": "ADD", "bar": null },
+    { "kind": "ClipsRemove", "label": "REMOVE", "bar": null },
+    { "kind": "ClipsRebuild", "label": "REBUILD", "bar": null },
+    { "kind": "ClipsClear", "label": "CLEAR", "bar": null },
+
+    { "kind": "SlotUnblock", "label": "UNBLOCK", "bar": null },
+    { "kind": "TimecodePreset", "label": "TC", "bar": null },
+    { "kind": "RecordPrefix", "label": "PREFIX", "bar": null },
+    { "kind": "Slate", "label": "SLATE", "bar": null },
+    { "kind": "Shuttle", "label": "SHUTTLE", "bar": null },
+    { "kind": "Jog", "label": "JOG", "bar": null },
+    { "kind": "PlaySpeed", "label": "SPEED", "bar": null },
+    { "kind": "Position", "label": "POS", "bar": null },
+
+    { "kind": "Status", "label": "STATUS", "bar": null },
+    { "kind": "DroppedFrames", "label": "DROPS", "bar": null },
+    { "kind": "Remaining", "label": "REMAIN", "bar": null },
+    { "kind": "ReferenceLock", "label": "LOCK", "bar": null },
+    { "kind": "AudioChannels", "label": "CHAN", "bar": null },
+    { "kind": "ClipList", "label": "LIST", "bar": null },
+    { "kind": "Raw", "label": "RAW", "bar": null },
+    { "kind": "RawDial", "label": "RAWD", "bar": null }
+  ],
+  "gallery": [
+    {
+      "scene": "deck",
+      "slug": "transport",
+      "backdrop": "hero",
+      "eyebrow": "LIVE STATE",
+      "title": "Transport you can trust",
+      "body": "Play, record and stop, with the deck's own state on the key.",
+      "bullets": [
+        "Red bar while recording",
+        "Green bar while playing",
+        "Remaining time and dropped frames on their own keys"
+      ],
+      "footnote": "State follows the deck over the Ethernet protocol, not on a timer."
+    },
+    {
+      "scene": "panel",
+      "slug": "dials",
+      "backdrop": "feature",
+      "eyebrow": "STREAM DECK +",
+      "title": "Dials that read back",
+      "body": "Scrub, jog and set speed from the knob.",
+      "footnote": "Shuttle, jog, play speed, position and a raw dial for any command.",
+      "cells": [
+        { "kind": "Shuttle", "label": "Shuttle", "value": "2.0x", "fill": 0.66 },
+        { "kind": "Jog", "label": "Jog", "value": "+12 fr", "fill": 0.44 },
+        { "kind": "PlaySpeed", "label": "Play speed", "value": "100%", "fill": 0.5 },
+        { "kind": "Position", "label": "Position", "value": "00:04:12", "fill": 0.32 }
+      ]
+    },
+    {
+      "scene": "tiles",
+      "slug": "functions",
+      "backdrop": "hero",
+      "eyebrow": "EVERY FUNCTION",
+      "title": "Built for a live show",
+      "bullets": [
+        "Clips, slots and clip lists",
+        "Timecode, slate and record naming",
+        "Status, dropped frames and reference lock",
+        "Keys, Stream Deck + dials and layouts"
+      ],
+      "cells": [
+        { "kind": "Play", "label": "PLAY", "bar": "preview" },
+        { "kind": "Record", "label": "REC", "bar": "program" },
+        { "kind": "Stop", "label": "STOP", "bar": null },
+        { "kind": "Preview", "label": "PREV", "bar": "amber" },
+        { "kind": "Clip", "label": "CLIP", "bar": null },
+        { "kind": "Slot", "label": "SLOT", "bar": null },
+        { "kind": "GoTo", "label": "GO TO", "bar": null },
+        { "kind": "Identify", "label": "ID", "bar": null },
+        { "kind": "ClipsAdd", "label": "ADD", "bar": null },
+        { "kind": "ClipsClear", "label": "CLEAR", "bar": null },
+        { "kind": "TimecodePreset", "label": "TC", "bar": null },
+        { "kind": "Slate", "label": "SLATE", "bar": null },
+        { "kind": "Status", "label": "STATUS", "bar": null },
+        { "kind": "Remaining", "label": "REMAIN", "bar": null },
+        { "kind": "Raw", "label": "RAW", "bar": null },
+        { "kind": "ClipList", "label": "LIST", "bar": null }
+      ]
+    }
+  ]
+}
