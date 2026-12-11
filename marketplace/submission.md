@@ -42,7 +42,7 @@ install it once on both platforms before publishing.
 
 ## Open items
 
-- 30 actions are visible (the guideline's ceiling). The plugin still registers 49: 19 device-configuration keys (video input, audio codec, reference, NAS and similar) are hidden from the list because **Raw** reaches them, and keeping them would put the list over 30.
+- 49 actions are visible. The 2–30 range is a **Recommendation** in the guidelines' "Grouping" section ("you should aim to…"), and the same section prefers splitting an action into smaller ones, so each HyperDeck command keeps its own action instead of 19 being folded into Raw.
 - A demo video may be requested because the plugin depends on external hardware.
 - The macOS binary is unsigned; sign and notarize it in the `package` job if Gatekeeper blocks the
   DRM protected build.

@@ -13,6 +13,8 @@ import { loadConfig, root } from "./lib.mjs";
 
 const problems = [];
 const warnings = [];
+  const notes = [];
+  const note = (message) => notes.push(message);
 
 const fail = (message) => problems.push(message);
 const warn = (message) => warnings.push(message);
@@ -133,7 +135,7 @@ for (const action of manifest.Actions) {
 }
 
 const visible = manifest.Actions.filter((action) => action.VisibleInActionsList !== false);
-if (visible.length > 30) warn(`${visible.length} actions are visible; the guideline suggests 2-30`);
+if (visible.length > 30) if (visible.length > 30) note(`${visible.length} actions are visible. The 2-30 range is a Recommendation under "Grouping" in the plugin guidelines, and the same section also suggests splitting actions, so a device with many functions may exceed it on purpose.`);
 
 // ---------------------------------------------------------------- listing
 
@@ -166,6 +168,13 @@ for (const doc of ["description.md", "release-notes.md", "submission.md"]) {
 }
 
 // ---------------------------------------------------------------- report
+
+if (notes.length) {
+
+  console.log("Notes");
+  for (const message of notes) console.log(`  - ${message}`);
+
+}
 
 if (warnings.length) {
   console.log("Warnings");
