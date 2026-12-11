@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.4.1.0
+
+- Every action is listed again. The 2-30 action range is a Recommendation in the plugin guidelines' Grouping section, and hiding actions to reach it removed distinct functionality, so the previous release's hiding is reverted. UUIDs never changed.
+
+
 ## 0.4.0.0
 
 - Marketplace compliance: the action list is now 30 entries (the guideline ceiling); hidden entries stay registered and keep their UUIDs.
