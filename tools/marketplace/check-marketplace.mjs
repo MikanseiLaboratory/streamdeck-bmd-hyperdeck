@@ -53,8 +53,8 @@ if (manifest.Category && author && manifest.Category.toLowerCase().includes(auth
 
 const description = manifest.Description ?? "";
 const descriptionDoc = readFileSync(path.join(root, "marketplace/description.md"), "utf8");
-const descriptionBlock = (descriptionDoc.split(/^---\s*$/m)[1] ?? "").trim();
-if (descriptionBlock !== description) fail("marketplace/description.md does not match manifest.Description");
+const descriptionBlock = (descriptionDoc.split(/^---\s*$/m)[1] ?? "").trim().replace(/\r\n/g, "\n");
+if (descriptionBlock !== description.replace(/\r\n/g, "\n")) fail("marketplace/description.md does not match manifest.Description");
 if (description.length < 250) fail(`Description is ${description.length} characters, 250 or more is required`);
 if (description.length > 1500) fail(`Description is ${description.length} characters, 1500 is the limit`);
 if (!/requirements?:/i.test(description)) warn("Description does not list the requirements");
